@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoxNote — Speech to Text</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✳</span><span>VoxNote</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#"><span>◉</span> Transcription studio</a>
+    <a class="nav" href="#history"><span>▤</span> My history</a>
+    <div class="side-bottom">
+      <div class="avatar">ST</div>
+      <div><strong>Speech workspace</strong><small>Personal dashboard</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">WORKSPACE / STUDIO</div><h1>Speech to text</h1></div>
+      <div class="status"><span class="status-dot"></span><span id="serviceStatus">Checking services…</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow light">MULTILINGUAL VOICE CAPTURE</div>
+        <h2>Your voice,<br/>in written words.</h2>
+        <p>Speak naturally in English, Hindi, or mix languages.<br/>Your transcript appears as the audio is processed.</p>
+      </div>
+      <div class="hero-mark">✳</div>
+    </section>
+
+    <section class="studio panel">
+      <div class="section-head">
+        <div><div class="eyebrow">LIVE SESSION</div><h3>Transcription studio</h3></div>
+        <span class="live-pill" id="recordingState">● READY</span>
+      </div>
+      <div class="recorder">
+        <div class="mic-orb" id="micOrb"><span>🎙</span></div>
+        <div class="recorder-copy"><strong id="recorderTitle">Ready when you are</strong><p id="recorderHint">Allow microphone access and start speaking.</p></div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="startBtn">● &nbsp; Start recording</button>
+        <button class="btn stop" id="stopBtn" disabled>■ &nbsp; Stop</button>
+        <button class="btn ghost" id="clearBtn">Clear</button>
+      </div>
+      <div class="transcript-head"><label for="transcript">TRANSCRIPT</label><span id="languageTag">Language: auto-detect</span></div>
+      <textarea id="transcript" placeholder="Your transcription will appear here…" spellcheck="true"></textarea>
+      <div class="save-row">
+        <input id="transcriptTitle" type="text" maxlength="160" placeholder="Give this transcription a title…" />
+        <button class="btn primary" id="saveBtn">Save transcript ↗</button>
+      </div>
+      <p class="hint">Tip: Speak in complete phrases. The live preview is refreshed approximately every 5 seconds.</p>
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="history-head"><div><div class="eyebrow">YOUR LIBRARY</div><h3>Transcription history</h3></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search transcripts…" /></div>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div id="emptyState" class="empty">No transcriptions yet. Record your first voice note above.</div>
+    </section>
+    <footer>VoxNote · Self-hosted AI transcription · Your recordings are not sent to a third-party speech API.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="editModal" hidden>
+    <div class="modal">
+      <div class="modal-head"><h3>Edit transcription</h3><button id="closeModal" class="icon-btn">×</button></div>
+      <input id="editTitle" placeholder="Title" maxlength="160"/>
+      <textarea id="editContent" placeholder="Transcription text"></textarea>
+      <div class="modal-actions"><button class="btn ghost" id="cancelEdit">Cancel</button><button class="btn primary" id="updateBtn">Save changes</button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
